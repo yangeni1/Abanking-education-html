@@ -19,18 +19,24 @@
                 <span class="logo__text">antools.</span>
             </a>
 
-            <nav class="nav header__nav" aria-label="Main navigation">
+            <nav class="nav header__nav" id="header-menu" aria-label="Main navigation">
                 <ul class="nav__list">
                     <li class="nav__item">
                         <a class="nav__link nav__link_active" href="#top">Home</a>
                     </li>
                     <li class="nav__item">
-                        <a class="nav__link" href="#tools">
+                        <button class="nav__link nav__categories-button" type="button" aria-expanded="false" aria-controls="category-menu">
                             Categories
                             <svg class="nav__chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
                                 <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
-                        </a>
+                        </button>
+                        <ul class="nav__dropdown" id="category-menu" hidden>
+                            <li><a class="nav__dropdown-link" href="#tools" data-category="all">All tools</a></li>
+                            <li><a class="nav__dropdown-link" href="#tools" data-category="design">Design</a></li>
+                            <li><a class="nav__dropdown-link" href="#tools" data-category="development">Development</a></li>
+                            <li><a class="nav__dropdown-link" href="#tools" data-category="productivity">Productivity</a></li>
+                        </ul>
                     </li>
                     <li class="nav__item">
                         <a class="nav__link" href="#tools">My Collections</a>
@@ -42,9 +48,14 @@
             </nav>
 
             <div class="header__actions">
-                <a class="header__login" href="#top">Login</a>
-                <a class="button button_primary header__signup" href="#top">Sign Up</a>
+                <a class="header__login" href="mailto:hello@antools.example?subject=Login">Login</a>
+                <a class="button button_primary header__signup" href="mailto:hello@antools.example?subject=Sign%20Up">Sign Up</a>
             </div>
+            <button class="header__burger" type="button" aria-expanded="false" aria-controls="header-menu" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </header>
 
@@ -55,7 +66,7 @@
                     <h1 class="hero__title">Awesome tools for<br>Designer &amp; Developer<span class="hero__dot">.</span></h1>
                     <p class="hero__subtitle">Antool is a web collection of information on paid or free Design and Development tools</p>
 
-                    <form class="search hero__search" action="#" method="get">
+                    <form class="search hero__search" id="tool-search-form" action="#tools" method="get">
                         <svg class="search__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                             <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.5" />
                             <path d="M13 13L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -90,9 +101,9 @@
                         </li>
                     </ul>
                 </div>
-            </div>
 
-            <img class="hero__image" src="./assets/hero-illustration.png" alt="Isometric illustration of design and development tools" width="590" height="580">
+                <img class="hero__image" src="./assets/hero-illustration.png" alt="Isometric illustration of design and development tools" width="590" height="580">
+            </div>
         </section>
 
         <section class="tools" id="tools">
@@ -100,9 +111,9 @@
                 <h2 class="tools__title">Most Popular Tools</h2>
                 <p class="tools__subtitle">Tools for the best Designers and Developers<br>most popularly used in the world</p>
 
-                <ul class="tools__list">
-                    <li class="tools__item">
-                        <article class="card">
+                <ul class="tools__list" id="tools-list">
+                    <li class="tools__item" data-category="design">
+                        <article class="card" data-name="figma" data-category="design">
                             <div class="card__head">
                                 <span class="card__icon">
                                     <img src="./assets/icons/figma.svg" alt="" width="64" height="64">
@@ -132,8 +143,8 @@
                         </article>
                     </li>
 
-                    <li class="tools__item">
-                        <article class="card card_active">
+                    <li class="tools__item" data-category="design">
+                        <article class="card card_active" data-name="sketch" data-category="design">
                             <div class="card__head">
                                 <span class="card__icon">
                                     <img src="./assets/icons/sketch.svg" alt="" width="64" height="64">
@@ -163,8 +174,8 @@
                         </article>
                     </li>
 
-                    <li class="tools__item">
-                        <article class="card">
+                    <li class="tools__item" data-category="development">
+                        <article class="card" data-name="visual studio code" data-category="development">
                             <div class="card__head">
                                 <span class="card__icon">
                                     <img src="./assets/icons/vscode.svg" alt="" width="64" height="64">
@@ -194,8 +205,8 @@
                         </article>
                     </li>
 
-                    <li class="tools__item">
-                        <article class="card">
+                    <li class="tools__item" data-category="productivity">
+                        <article class="card" data-name="notion" data-category="productivity">
                             <div class="card__head">
                                 <span class="card__icon card__icon_notion">
                                     <img src="./assets/icons/notion.svg" alt="" width="64" height="64">
@@ -225,8 +236,8 @@
                         </article>
                     </li>
 
-                    <li class="tools__item">
-                        <article class="card">
+                    <li class="tools__item" data-category="productivity">
+                        <article class="card" data-name="slack" data-category="productivity">
                             <div class="card__head">
                                 <span class="card__icon">
                                     <img src="./assets/icons/slack.svg" alt="" width="64" height="64">
@@ -256,8 +267,8 @@
                         </article>
                     </li>
 
-                    <li class="tools__item">
-                        <article class="card">
+                    <li class="tools__item" data-category="design">
+                        <article class="card" data-name="invision" data-category="design">
                             <div class="card__head">
                                 <span class="card__icon card__icon_invision">
                                     <img src="./assets/icons/invision.svg" alt="" width="64" height="64">
@@ -286,10 +297,196 @@
                             </div>
                         </article>
                     </li>
+                    <li class="tools__item" data-category="productivity" data-lazy hidden>
+                        <article class="card" data-name="google docs" data-category="productivity">
+                            <div class="card__head">
+                                <span class="card__icon">
+                                    <img src="./assets/icons/google.svg" alt="" width="64" height="64">
+                                </span>
+                                <div class="card__info">
+                                    <h3 class="card__title">Google Docs</h3>
+                                    <p class="card__price">Free</p>
+                                </div>
+                            </div>
+
+                            <p class="card__description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+                            <div class="card__footer">
+                                <button class="card__action card__action_like" type="button" aria-label="Add Google Docs to favourites">
+                                    <svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true">
+                                        <path d="M11 18.5 9.6 17.2C4.6 12.7 1.4 9.8 1.4 6.3A5 5 0 0 1 6.5 1.2 5.3 5.3 0 0 1 11 3.4a5.3 5.3 0 0 1 4.5-2.2 5 5 0 0 1 5.1 5.1c0 3.5-3.2 6.4-8.2 10.9L11 18.5Z" />
+                                    </svg>
+                                </button>
+                                <button class="card__action card__action_save" type="button" aria-label="Save Google Docs">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M2.5 6a2 2 0 0 1 2-2h3.2l1.8 2h6a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                                        <path d="M10 8.5v5M7.5 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                                <a class="card__visit" href="https://docs.google.com" target="_blank" rel="noreferrer">Visit</a>
+                            </div>
+                        </article>
+                    </li>
+
+                    <li class="tools__item" data-category="productivity" data-lazy hidden>
+                        <article class="card" data-name="microsoft teams" data-category="productivity">
+                            <div class="card__head">
+                                <span class="card__icon">
+                                    <img src="./assets/icons/microsoft.svg" alt="" width="64" height="64">
+                                </span>
+                                <div class="card__info">
+                                    <h3 class="card__title">Microsoft Teams</h3>
+                                    <p class="card__price">Free &amp; Paid</p>
+                                </div>
+                            </div>
+
+                            <p class="card__description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+                            <div class="card__footer">
+                                <button class="card__action card__action_like" type="button" aria-label="Add Microsoft Teams to favourites">
+                                    <svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true">
+                                        <path d="M11 18.5 9.6 17.2C4.6 12.7 1.4 9.8 1.4 6.3A5 5 0 0 1 6.5 1.2 5.3 5.3 0 0 1 11 3.4a5.3 5.3 0 0 1 4.5-2.2 5 5 0 0 1 5.1 5.1c0 3.5-3.2 6.4-8.2 10.9L11 18.5Z" />
+                                    </svg>
+                                </button>
+                                <button class="card__action card__action_save" type="button" aria-label="Save Microsoft Teams">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M2.5 6a2 2 0 0 1 2-2h3.2l1.8 2h6a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                                        <path d="M10 8.5v5M7.5 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                                <a class="card__visit" href="https://www.microsoft.com/microsoft-teams" target="_blank" rel="noreferrer">Visit</a>
+                            </div>
+                        </article>
+                    </li>
+
+                    <li class="tools__item" data-category="development" data-lazy hidden>
+                        <article class="card" data-name="wordpress" data-category="development">
+                            <div class="card__head">
+                                <span class="card__icon">
+                                    <img src="./assets/icons/wordpress.svg" alt="" width="64" height="64">
+                                </span>
+                                <div class="card__info">
+                                    <h3 class="card__title">WordPress</h3>
+                                    <p class="card__price">Free</p>
+                                </div>
+                            </div>
+
+                            <p class="card__description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+                            <div class="card__footer">
+                                <button class="card__action card__action_like" type="button" aria-label="Add WordPress to favourites">
+                                    <svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true">
+                                        <path d="M11 18.5 9.6 17.2C4.6 12.7 1.4 9.8 1.4 6.3A5 5 0 0 1 6.5 1.2 5.3 5.3 0 0 1 11 3.4a5.3 5.3 0 0 1 4.5-2.2 5 5 0 0 1 5.1 5.1c0 3.5-3.2 6.4-8.2 10.9L11 18.5Z" />
+                                    </svg>
+                                </button>
+                                <button class="card__action card__action_save" type="button" aria-label="Save WordPress">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M2.5 6a2 2 0 0 1 2-2h3.2l1.8 2h6a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                                        <path d="M10 8.5v5M7.5 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                                <a class="card__visit" href="https://wordpress.org" target="_blank" rel="noreferrer">Visit</a>
+                            </div>
+                        </article>
+                    </li>
+
+                    <li class="tools__item" data-category="design" data-lazy hidden>
+                        <article class="card" data-name="google drive" data-category="design">
+                            <div class="card__head">
+                                <span class="card__icon">
+                                    <img src="./assets/icons/google.svg" alt="" width="64" height="64">
+                                </span>
+                                <div class="card__info">
+                                    <h3 class="card__title">Google Drive</h3>
+                                    <p class="card__price">Free &amp; Paid</p>
+                                </div>
+                            </div>
+
+                            <p class="card__description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+                            <div class="card__footer">
+                                <button class="card__action card__action_like" type="button" aria-label="Add Google Drive to favourites">
+                                    <svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true">
+                                        <path d="M11 18.5 9.6 17.2C4.6 12.7 1.4 9.8 1.4 6.3A5 5 0 0 1 6.5 1.2 5.3 5.3 0 0 1 11 3.4a5.3 5.3 0 0 1 4.5-2.2 5 5 0 0 1 5.1 5.1c0 3.5-3.2 6.4-8.2 10.9L11 18.5Z" />
+                                    </svg>
+                                </button>
+                                <button class="card__action card__action_save" type="button" aria-label="Save Google Drive">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M2.5 6a2 2 0 0 1 2-2h3.2l1.8 2h6a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                                        <path d="M10 8.5v5M7.5 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                                <a class="card__visit" href="https://drive.google.com" target="_blank" rel="noreferrer">Visit</a>
+                            </div>
+                        </article>
+                    </li>
+
+                    <li class="tools__item" data-category="development" data-lazy hidden>
+                        <article class="card" data-name="microsoft office" data-category="development">
+                            <div class="card__head">
+                                <span class="card__icon">
+                                    <img src="./assets/icons/microsoft.svg" alt="" width="64" height="64">
+                                </span>
+                                <div class="card__info">
+                                    <h3 class="card__title">Microsoft Office</h3>
+                                    <p class="card__price">Trial &amp; Paid</p>
+                                </div>
+                            </div>
+
+                            <p class="card__description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+                            <div class="card__footer">
+                                <button class="card__action card__action_like" type="button" aria-label="Add Microsoft Office to favourites">
+                                    <svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true">
+                                        <path d="M11 18.5 9.6 17.2C4.6 12.7 1.4 9.8 1.4 6.3A5 5 0 0 1 6.5 1.2 5.3 5.3 0 0 1 11 3.4a5.3 5.3 0 0 1 4.5-2.2 5 5 0 0 1 5.1 5.1c0 3.5-3.2 6.4-8.2 10.9L11 18.5Z" />
+                                    </svg>
+                                </button>
+                                <button class="card__action card__action_save" type="button" aria-label="Save Microsoft Office">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M2.5 6a2 2 0 0 1 2-2h3.2l1.8 2h6a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                                        <path d="M10 8.5v5M7.5 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                                <a class="card__visit" href="https://www.microsoft.com/microsoft-365" target="_blank" rel="noreferrer">Visit</a>
+                            </div>
+                        </article>
+                    </li>
+
+                    <li class="tools__item" data-category="productivity" data-lazy hidden>
+                        <article class="card" data-name="wordpress studio" data-category="productivity">
+                            <div class="card__head">
+                                <span class="card__icon">
+                                    <img src="./assets/icons/wordpress.svg" alt="" width="64" height="64">
+                                </span>
+                                <div class="card__info">
+                                    <h3 class="card__title">WordPress Studio</h3>
+                                    <p class="card__price">Free</p>
+                                </div>
+                            </div>
+
+                            <p class="card__description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+                            <div class="card__footer">
+                                <button class="card__action card__action_like" type="button" aria-label="Add WordPress Studio to favourites">
+                                    <svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true">
+                                        <path d="M11 18.5 9.6 17.2C4.6 12.7 1.4 9.8 1.4 6.3A5 5 0 0 1 6.5 1.2 5.3 5.3 0 0 1 11 3.4a5.3 5.3 0 0 1 4.5-2.2 5 5 0 0 1 5.1 5.1c0 3.5-3.2 6.4-8.2 10.9L11 18.5Z" />
+                                    </svg>
+                                </button>
+                                <button class="card__action card__action_save" type="button" aria-label="Save WordPress Studio">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M2.5 6a2 2 0 0 1 2-2h3.2l1.8 2h6a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                                        <path d="M10 8.5v5M7.5 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                                <a class="card__visit" href="https://wordpress.org" target="_blank" rel="noreferrer">Visit</a>
+                            </div>
+                        </article>
+                    </li>
                 </ul>
 
                 <div class="tools__more">
-                    <button class="button button_outline tools__button" type="button">Load more</button>
+                    <button class="button button_outline tools__button" id="load-more" type="button">Load more</button>
+                    <p class="tools__empty" id="tools-empty" hidden>No tools match your search.</p>
                 </div>
             </div>
         </section>

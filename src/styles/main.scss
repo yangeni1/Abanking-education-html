@@ -82,6 +82,7 @@ p {
     font-weight: 600;
     line-height: 1;
     color: #fff;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
@@ -111,14 +112,19 @@ p {
 }
 
 .header {
+    position: relative;
+    z-index: 10;
+
     &__container {
         display: flex;
         align-items: center;
+        gap: 32px;
         height: 96px;
     }
 
     &__logo {
-        margin-right: 250px;
+        flex: none;
+        margin-right: 96px;
     }
 
     &__actions {
@@ -129,9 +135,9 @@ p {
     }
 
     &__login {
+        color: $color-muted;
         font-size: 16px;
         font-weight: 500;
-        color: $color-muted;
         transition: color 0.2s ease;
 
         &:hover {
@@ -141,6 +147,28 @@ p {
 
     &__signup {
         min-width: 118px;
+    }
+
+    &__burger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 42px;
+        height: 42px;
+        margin-left: auto;
+        padding: 0 9px;
+        border: 1px solid $color-border;
+        border-radius: 8px;
+        background-color: transparent;
+        cursor: pointer;
+
+        span {
+            display: block;
+            height: 2px;
+            border-radius: 2px;
+            background-color: $color-text;
+        }
     }
 }
 
@@ -168,6 +196,10 @@ p {
         font-weight: 600;
         letter-spacing: -0.4px;
     }
+
+    &:hover .logo__mark {
+        background-color: #ff7f4d;
+    }
 }
 
 .nav {
@@ -177,13 +209,22 @@ p {
         gap: 40px;
     }
 
+    &__item {
+        position: relative;
+    }
+
     &__link {
         display: inline-flex;
         align-items: center;
         gap: 8px;
+        padding: 0;
+        border: none;
+        background-color: transparent;
         color: $color-muted;
         font-size: 18px;
         font-weight: 400;
+        text-align: left;
+        cursor: pointer;
         transition: color 0.2s ease;
 
         &:hover,
@@ -194,6 +235,46 @@ p {
 
     &__chevron {
         margin-top: 2px;
+        transition: transform 0.2s ease;
+    }
+
+    &__categories-button[aria-expanded='true'] {
+        color: $color-text;
+
+        .nav__chevron {
+            transform: rotate(180deg);
+        }
+    }
+
+    &__dropdown {
+        position: absolute;
+        top: calc(100% + 14px);
+        left: -20px;
+        z-index: 20;
+        min-width: 190px;
+        padding: 10px;
+        border: 1px solid $color-border;
+        border-radius: 12px;
+        background-color: $color-card;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__dropdown-link {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 8px;
+        color: $color-muted;
+        font-size: 16px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            background-color: rgba($color-accent, 0.12);
+            color: $color-text;
+        }
     }
 }
 
@@ -206,19 +287,17 @@ p {
     &__container {
         position: relative;
         z-index: 2;
-        pointer-events: none;
     }
 
     &__content {
         max-width: 620px;
-        pointer-events: auto;
     }
 
     &__title {
-        font-size: 56px;
-        font-weight: 600;
-        line-height: 1.22;
-        letter-spacing: -1px;
+        font-size: 50px;
+        font-weight: 500;
+        line-height: 1.24;
+        letter-spacing: -0.5px;
     }
 
     &__dot {
@@ -243,7 +322,7 @@ p {
 
     &__image {
         position: absolute;
-        top: 41px;
+        top: -47px;
         right: 0;
         width: 590px;
         height: auto;
@@ -256,6 +335,7 @@ p {
     display: flex;
     align-items: center;
     width: 494px;
+    max-width: 100%;
     height: 66px;
     padding: 9px 9px 9px 24px;
     border: 1px solid $color-border;
@@ -302,7 +382,7 @@ p {
 .socials {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 40px;
 
     &__link {
         display: flex;
@@ -325,7 +405,7 @@ p {
 
     &__title {
         font-size: 54px;
-        font-weight: 600;
+        font-weight: 500;
         line-height: 1.2;
         text-align: center;
         letter-spacing: -1px;
@@ -341,31 +421,48 @@ p {
 
     &__list {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 98px 24px;
         margin-top: 64px;
+    }
+
+    &__item[hidden] {
+        display: none;
     }
 
     &__more {
         margin-top: 126px;
         text-align: center;
     }
+
+    &__empty {
+        margin-top: 24px;
+        color: $color-muted;
+        font-size: 18px;
+        text-align: center;
+
+        &[hidden] {
+            display: none;
+        }
+    }
 }
 
 .card {
     display: flex;
     flex-direction: column;
+    height: 100%;
     min-height: 296px;
     padding: 32px;
     border-radius: 12px;
     background-color: transparent;
-    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 
     &:hover,
     &_active {
         background-color: $color-card;
         background-image: radial-gradient(120% 130% at 100% 0%, rgba($color-accent, 0.14), transparent 58%);
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        transform: translateY(-20px);
 
         .card__action_like {
             width: 42px;
@@ -373,17 +470,6 @@ p {
             border-radius: 12px;
             background-color: #282f35;
             color: $color-heart;
-        }
-
-        .card__visit {
-            min-width: 106px;
-            height: 42px;
-            margin-right: 0;
-            padding: 0 28px;
-            border-radius: 8px;
-            background-color: $color-accent;
-            color: #fff;
-            font-weight: 600;
         }
     }
 
@@ -426,9 +512,13 @@ p {
         }
     }
 
+    &__info {
+        min-width: 0;
+    }
+
     &__title {
-        font-size: 22px;
-        font-weight: 600;
+        font-size: 24px;
+        font-weight: 500;
         line-height: 1.2;
     }
 
@@ -464,10 +554,11 @@ p {
         height: 24px;
         padding: 0;
         border: none;
+        border-radius: 8px;
         background-color: transparent;
         color: $color-icon;
         cursor: pointer;
-        transition: color 0.2s ease;
+        transition: color 0.2s ease, background-color 0.2s ease, width 0.2s ease, height 0.2s ease;
 
         &:hover {
             color: $color-text;
@@ -486,26 +577,32 @@ p {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        min-width: 106px;
+        height: 42px;
         margin-left: auto;
-        margin-right: 40px;
-        color: $color-muted;
+        padding: 0 28px;
+        border-radius: 8px;
+        background-color: $color-accent;
+        color: #fff;
         font-size: 16px;
-        transition: color 0.2s ease, background-color 0.2s ease, margin-right 0.2s ease;
+        font-weight: 600;
+        transition: background-color 0.2s ease;
 
         &:hover {
-            color: $color-accent;
+            background-color: #ff7f4d;
         }
     }
 }
 
 .footer {
     margin-top: 190px;
+    padding-bottom: 48px;
 }
 
 .brands {
     position: relative;
     padding: 69px 80px 67px;
-    border-radius: 24px 24px 0 0;
+    border-radius: 24px;
     background-color: $color-panel;
     background-image: radial-gradient(70% 120% at 0% 0%, rgba($color-accent, 0.06), transparent 55%);
     overflow: hidden;
@@ -518,6 +615,7 @@ p {
 
     &__list {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 32px;
@@ -532,26 +630,28 @@ p {
     }
 
     &__logo {
-        width: auto;
-        height: 28px;
+        width: 157px;
+        height: 51px;
+        object-fit: contain;
         filter: grayscale(1) brightness(0.9);
         opacity: 0.5;
     }
 
     &__logo_google {
-        height: 34px;
+        width: 157px;
+        height: 51px;
     }
 
     &__icon {
-        width: 32px;
-        height: 32px;
+        width: 51px;
+        height: 51px;
         filter: grayscale(1) brightness(0.9);
         opacity: 0.5;
     }
 
     &__icon_wordpress {
-        width: 34px;
-        height: 34px;
+        width: 51px;
+        height: 51px;
     }
 
     &__wordmark {
@@ -564,5 +664,379 @@ p {
         font-size: 24px;
         font-weight: 500;
         letter-spacing: 0.5px;
+    }
+}
+
+@media (max-width: 1280px) {
+    .header {
+        &__logo {
+            margin-right: 48px;
+        }
+
+        &__actions {
+            gap: 24px;
+        }
+    }
+
+    .nav__list {
+        gap: 28px;
+    }
+
+    .hero {
+        padding-bottom: 110px;
+
+        &__image {
+            top: -18px;
+            width: 480px;
+        }
+    }
+
+    .tools {
+        padding-top: 100px;
+
+        &__list {
+            gap: 72px 24px;
+        }
+    }
+}
+
+@media (max-width: 1100px) {
+    .hero {
+        padding-top: 56px;
+
+        &__content {
+            max-width: 520px;
+        }
+
+        &__title {
+            font-size: 44px;
+        }
+
+        &__image {
+            top: 8px;
+            width: 400px;
+        }
+    }
+
+    .tools__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 48px 24px;
+    }
+
+    .brands {
+        padding: 56px 48px;
+    }
+}
+
+@media (max-width: 980px) {
+    .header {
+        &__container {
+            gap: 16px;
+            height: 80px;
+        }
+
+        &__burger {
+            display: flex;
+        }
+
+        &__actions {
+            margin-left: auto;
+            gap: 16px;
+        }
+    }
+
+    .nav {
+        position: absolute;
+        top: 80px;
+        left: 24px;
+        right: 24px;
+        display: none;
+        padding: 20px;
+        border: 1px solid $color-border;
+        border-radius: 12px;
+        background-color: $color-card;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+        &_open {
+            display: block;
+        }
+
+        &__list {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        &__dropdown {
+            position: static;
+            margin-top: 10px;
+            box-shadow: none;
+        }
+    }
+
+    .hero {
+        padding-top: 40px;
+        padding-bottom: 80px;
+
+        &__container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            align-items: center;
+            gap: 24px;
+        }
+
+        &__content {
+            max-width: none;
+        }
+
+        &__title {
+            font-size: 40px;
+        }
+
+        &__image {
+            position: static;
+            grid-column: 2;
+            grid-row: 1;
+            width: 100%;
+            margin: 0;
+        }
+
+        &__socials {
+            margin-top: 48px;
+        }
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .brands {
+        &__list {
+            justify-content: center;
+            gap: 32px 48px;
+        }
+    }
+}
+
+@media (max-width: 980px) {
+    .brands {
+        padding: 56px 40px;
+
+        &__list {
+            justify-content: center;
+            gap: 32px 32px;
+        }
+    }
+}
+
+@media (max-width: 760px) {
+    .hero {
+        &__container {
+            display: block;
+        }
+
+        &__image {
+            width: min(480px, 100%);
+            margin: 40px auto 0;
+        }
+
+        &__title {
+            font-size: 36px;
+        }
+    }
+
+    .tools__list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .tools {
+        padding-top: 72px;
+
+        &__title {
+            font-size: 38px;
+        }
+
+        &__more {
+            margin-top: 72px;
+        }
+    }
+
+    .footer {
+        margin-top: 110px;
+    }
+
+    .brands {
+        padding: 40px 24px;
+
+        &__list {
+            gap: 24px 32px;
+        }
+
+        &__logo,
+        &__logo_google {
+            width: 118px;
+            height: 38px;
+        }
+
+        &__icon,
+        &__icon_wordpress {
+            width: 38px;
+            height: 38px;
+        }
+    }
+}
+
+@media (max-width: 655px) {
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .header {
+        &__login {
+            display: none;
+        }
+
+        &__signup {
+            min-width: 0;
+            height: 40px;
+            padding: 0 18px;
+        }
+    }
+
+    .hero__title {
+        font-size: 36px;
+    }
+
+    .hero__subtitle {
+        font-size: 16px;
+    }
+
+    .search {
+        height: 58px;
+        padding: 7px 7px 7px 16px;
+
+        &__button {
+            width: 104px;
+            margin-left: 8px;
+            padding: 0 12px;
+        }
+    }
+
+    .socials {
+        gap: 40px;
+    }
+
+    .brands {
+        &__list {
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        &__item {
+            width: calc(50% - 10px);
+        }
+
+        &__logo,
+        &__logo_google {
+            width: 100%;
+            max-width: 140px;
+            height: 42px;
+        }
+
+        &__wordmark {
+            font-size: 22px;
+        }
+
+        &__wordmark_wordpress {
+            font-size: 20px;
+        }
+    }
+}
+
+@media (max-width: 420px) {
+    .header__container {
+        height: 72px;
+        gap: 10px;
+    }
+
+    .header__signup {
+        padding: 0 14px;
+        font-size: 14px;
+    }
+
+    .header__burger {
+        width: 38px;
+        height: 38px;
+    }
+
+    .logo__mark {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .logo__text {
+        font-size: 22px;
+    }
+
+    .hero__title {
+        font-size: 32px;
+    }
+
+    .hero__image {
+        margin-top: 32px;
+    }
+
+    .search {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+
+        &__icon {
+            display: none;
+        }
+
+        &__input {
+            flex: 1 1 120px;
+            height: 44px;
+            margin-left: 4px;
+        }
+
+        &__button {
+            width: 100%;
+            margin: 8px 0 0;
+        }
+    }
+
+    .card {
+        padding: 24px;
+
+        &__head {
+            gap: 20px;
+        }
+    }
+
+    .brands {
+        padding: 32px 20px;
+
+        &__title {
+            font-size: 20px;
+        }
+
+        &__item {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+}
+
+@media (max-width: 360px) {
+    .header__signup {
+        display: none;
+    }
+
+    .hero__title {
+        font-size: 28px;
     }
 }
